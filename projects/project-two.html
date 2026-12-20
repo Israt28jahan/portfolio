@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>«প্রজেক্ট ২ এর নাম» — Israt Jahan</title>
+<meta name="description" content="«এক লাইনে প্রজেক্টের বর্ণনা»" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { ink:'#070A0F', panel:'#0F151D', panel2:'#141C26', line:'#1F2A37', body:'#C3CEDA', soft:'#7E8DA0', bright:'#EEF3F9', mint:'#2DD4BF', mint2:'#99F6E4' },
+  fontFamily: { display:['Sora','sans-serif'], sans:['Inter','sans-serif'] } } } }
+</script>
+<style>html{scroll-behavior:smooth}body{background:#070A0F}::selection{background:#2DD4BF;color:#070A0F}</style>
+</head>
+
+<body class="bg-ink text-body font-sans antialiased">
+
+<header class="sticky top-0 z-50 border-b border-line/70 bg-ink/85 backdrop-blur">
+  <nav class="mx-auto flex max-w-4xl items-center justify-between px-5 py-4">
+    <a href="../index.html" class="font-display text-lg font-semibold text-bright">Israt<span class="text-mint">.</span></a>
+    <a href="../index.html#projects" class="inline-flex items-center gap-2 text-sm text-soft transition hover:text-mint">
+      <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m0 0 6 6m-6-6 6-6"/></svg>
+      All projects
+    </a>
+  </nav>
+</header>
+
+<main class="mx-auto max-w-4xl px-5 py-12 md:py-16">
+
+  <p class="text-sm font-medium uppercase tracking-widest text-mint">Project</p>
+  <h1 class="mt-2 font-display text-4xl font-bold text-bright sm:text-5xl">«প্রজেক্ট ২ এর নাম»</h1>
+  <p class="mt-4 max-w-2xl text-lg leading-relaxed text-body">
+    «তিন-চার লাইনে লেখো — এটা কী করে, কার জন্য বানিয়েছো, কেন বানিয়েছো। শুকনো বর্ণনা নয়,
+    একটা ছোট গল্পের মতো লেখো»
+  </p>
+
+  <div class="mt-8 overflow-hidden rounded-2xl border border-line bg-panel2">
+    <img src="../assets/project-two.png" alt="«প্রজেক্টের স্ক্রিনশট»"
+         class="w-full object-cover"
+         onerror="this.src='https://placehold.co/1200x600/141C26/2DD4BF?text=Screenshot'" />
+  </div>
+
+  <div class="mt-8 flex flex-wrap gap-3">
+    <a href="«লাইভ লিংক»" target="_blank" rel="noopener"
+       class="inline-flex items-center gap-2 rounded-lg bg-mint px-5 py-3 text-sm font-medium text-ink transition hover:bg-mint2">
+      <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5m0-5L10 14M5 9v10h10"/></svg>
+      Live site
+    </a>
+    <a href="«GitHub client repo লিংক»" target="_blank" rel="noopener"
+       class="inline-flex items-center gap-2 rounded-lg border border-line bg-panel px-5 py-3 text-sm font-medium text-bright transition hover:border-mint/50">
+      <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.09.68-.22.68-.48 0-.24-.01-.87-.01-1.7-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02.8-.22 1.65-.33 2.5-.33.85 0 1.7.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85 0 1.34-.01 2.42-.01 2.75 0 .27.18.58.69.48A10.01 10.01 0 0 0 22 12c0-5.52-4.48-10-10-10z"/></svg>
+      GitHub repository
+    </a>
+  </div>
+
+  <section class="mt-14">
+    <h2 class="font-display text-2xl font-semibold text-bright">Technology stack</h2>
+    <div class="mt-5 grid gap-3 sm:grid-cols-2">
+      <div class="rounded-xl border border-line bg-panel p-5">
+        <p class="text-xs uppercase tracking-wider text-soft">Frontend</p>
+        <p class="mt-1 font-display text-bright">«যেমন React, Tailwind CSS»</p>
+        <p class="mt-2 text-sm leading-relaxed text-soft">«কেন এটা বেছে নিলে, এক লাইনে»</p>
+      </div>
+      <div class="rounded-xl border border-line bg-panel p-5">
+        <p class="text-xs uppercase tracking-wider text-soft">Data</p>
+        <p class="mt-1 font-display text-bright">«যেমন REST API, Firebase, localStorage»</p>
+        <p class="mt-2 text-sm leading-relaxed text-soft">«ডেটা কোথা থেকে আসে»</p>
+      </div>
+      <div class="rounded-xl border border-line bg-panel p-5">
+        <p class="text-xs uppercase tracking-wider text-soft">Hosting</p>
+        <p class="mt-1 font-display text-bright">«যেমন Netlify, Vercel, GitHub Pages»</p>
+        <p class="mt-2 text-sm leading-relaxed text-soft">«কোথায় লাইভ করেছো»</p>
+      </div>
+      <div class="rounded-xl border border-line bg-panel p-5">
+        <p class="text-xs uppercase tracking-wider text-soft">Tools</p>
+        <p class="mt-1 font-display text-bright">«যেমন Git, VS Code, Figma»</p>
+        <p class="mt-2 text-sm leading-relaxed text-soft">«কী দিয়ে কাজ করেছো»</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mt-14">
+    <h2 class="font-display text-2xl font-semibold text-bright">What it does</h2>
+    <p class="mt-4 leading-relaxed">
+      «প্রজেক্টটা কী করে, বিস্তারিত লেখো — চার-পাঁচ লাইন»
+    </p>
+    <ol class="mt-5 space-y-3">
+      <li class="rounded-xl border border-line bg-panel p-4">
+        <span class="font-display text-bright">1 · «ফিচারের নাম»</span>
+        <span class="mt-1 block text-sm text-soft">«এক লাইনে কী করে»</span>
+      </li>
+      <li class="rounded-xl border border-line bg-panel p-4">
+        <span class="font-display text-bright">2 · «ফিচারের নাম»</span>
+        <span class="mt-1 block text-sm text-soft">«এক লাইনে কী করে»</span>
+      </li>
+      <li class="rounded-xl border border-line bg-panel p-4">
+        <span class="font-display text-bright">3 · «ফিচারের নাম»</span>
+        <span class="mt-1 block text-sm text-soft">«এক লাইনে কী করে»</span>
+      </li>
+    </ol>
+  </section>
+
+  <section class="mt-14">
+    <h2 class="font-display text-2xl font-semibold text-bright">Challenges I ran into</h2>
+    <div class="mt-6 space-y-5">
+      <article class="rounded-2xl border border-line bg-panel p-6">
+        <h3 class="font-display text-lg font-medium text-bright">«সমস্যার শিরোনাম»</h3>
+        <p class="mt-3 leading-relaxed text-soft">
+          «কী আটকেছিল, কেন আটকেছিল, কীভাবে সমাধান করলে — তিন-চার লাইন।
+          সৎভাবে লেখো, এই অংশেই ইন্টারভিউয়ার সবচেয়ে বেশি আগ্রহী হন»
+        </p>
+      </article>
+      <article class="rounded-2xl border border-line bg-panel p-6">
+        <h3 class="font-display text-lg font-medium text-bright">«দ্বিতীয় সমস্যা»</h3>
+        <p class="mt-3 leading-relaxed text-soft">«তিন-চার লাইনে লেখো»</p>
+      </article>
+      <article class="rounded-2xl border border-line bg-panel p-6">
+        <h3 class="font-display text-lg font-medium text-bright">«তৃতীয় সমস্যা»</h3>
+        <p class="mt-3 leading-relaxed text-soft">«তিন-চার লাইনে লেখো»</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="mt-14">
+    <h2 class="font-display text-2xl font-semibold text-bright">What I would add next</h2>
+    <ul class="mt-5 space-y-3">
+      <li class="flex gap-3 rounded-xl border border-line bg-panel p-4">
+        <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-mint"></span>
+        <span><span class="text-bright">«ভবিষ্যৎ পরিকল্পনা ১।»</span> «কেন এটা যোগ করতে চাও, এক-দুই লাইন»</span>
+      </li>
+      <li class="flex gap-3 rounded-xl border border-line bg-panel p-4">
+        <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-mint"></span>
+        <span><span class="text-bright">«পরিকল্পনা ২।»</span> «এক-দুই লাইন»</span>
+      </li>
+      <li class="flex gap-3 rounded-xl border border-line bg-panel p-4">
+        <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-mint"></span>
+        <span><span class="text-bright">«পরিকল্পনা ৩।»</span> «এক-দুই লাইন»</span>
+      </li>
+    </ul>
+  </section>
+
+  <div class="mt-14 flex flex-wrap gap-3 border-t border-line pt-8">
+    <a href="../index.html#projects" class="inline-flex items-center gap-2 rounded-lg border border-line bg-panel px-5 py-3 text-sm font-medium text-bright transition hover:border-mint/50">
+      <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m0 0 6 6m-6-6 6-6"/></svg>
+      Back to projects
+    </a>
+    <a href="../index.html#contact" class="inline-flex items-center gap-2 rounded-lg bg-mint px-5 py-3 text-sm font-medium text-ink transition hover:bg-mint2">
+      Get in touch
+    </a>
+  </div>
+
+</main>
+
+<footer class="border-t border-line bg-panel/40">
+  <div class="mx-auto max-w-4xl px-5 py-8">
+    <p class="text-sm text-soft">&copy; 2026 Israt Jahan. Built by hand in Dhaka.</p>
+  </div>
+</footer>
+
+</body>
+</html>
