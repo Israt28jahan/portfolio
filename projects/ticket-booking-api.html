@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Event &amp; Ticket Booking API — Israt Jahan</title>
+<meta name="description" content="A REST API for events and ticket booking. TypeScript, Express 5, PostgreSQL, JWT auth, and row locks so an event can never be oversold." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { ink:'#070A0F', panel:'#0F151D', panel2:'#141C26', line:'#1F2A37', body:'#C3CEDA', soft:'#7E8DA0', bright:'#EEF3F9', mint:'#2DD4BF', mint2:'#99F6E4' },
+  fontFamily: { display:['Sora','sans-serif'], sans:['Inter','sans-serif'] } } } }
+</script>
+<style>html{scroll-behavior:smooth}body{background:#070A0F}::selection{background:#2DD4BF;color:#070A0F}</style>
+</head>
+
+<body class="bg-ink text-body font-sans antialiased">
+
+<header class="sticky top-0 z-50 border-b border-line/70 bg-ink/85 backdrop-blur">
+  <nav class="mx-auto flex max-w-4xl items-center justify-between px-5 py-4">
+    <a href="../index.html" class="font-display text-lg font-semibold text-bright">Israt<span class="text-mint">.</span></a>
+    <a href="../index.html#projects" class="inline-flex items-center gap-2 text-sm text-soft transition hover:text-mint">
+      <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m0 0 6 6m-6-6 6-6"/></svg>
+      All projects
+    </a>
+  </nav>
+</header>
+
+<main class="mx-auto max-w-4xl px-5 py-12 md:py-16">
+
+  <p class="text-sm uppercase tracking-widest text-mint">Backend &middot; REST API</p>
+  <h1 class="mt-3 font-display text-3xl font-bold leading-tight text-bright sm:text-4xl">
+    Event &amp; Ticket Booking API
+  </h1>
+  <p class="mt-4 max-w-2xl text-lg leading-relaxed text-soft">
+    A REST API for community events and ticket reservations, with two roles, live seat inventory, and
+    a booking path that cannot oversell an event no matter how many people press the button at once.
+  </p>
+
+  <div class="mt-7 flex flex-wrap gap-3">
+    <a href="https://my-ticket-booking.onrender.com/api/v1/events" target="_blank" rel="noopener"
+       class="inline-flex items-center gap-2 rounded-lg bg-mint px-5 py-3 text-sm font-medium text-ink transition hover:bg-mint2">
+      <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-ink/60"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-ink"></span></span>
+      Live API
+    </a>
+    <a href="https://github.com/Israt28jahan/my-ticket-booking" target="_blank" rel="noopener"
+       class="inline-flex items-center gap-2 rounded-lg border border-line bg-panel px-5 py-3 text-sm font-medium text-bright transition hover:border-mint/50">
+      Source on GitHub
+    </a>
+  </div>
+  <p class="mt-3 text-xs text-soft">The API sleeps when idle &mdash; the first request can take up to half a minute to wake it.</p>
+
+  <img src="../assets/project-ticket-api.png" alt="A request to the events endpoint and the JSON it returns"
+       class="mt-10 w-full rounded-2xl border border-line"
+       onerror="this.style.display='none'" />
+
+  <!-- stack -->
+  <h2 class="mt-14 font-display text-2xl font-semibold text-bright">Built with</h2>
+  <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="rounded-xl border border-line bg-panel p-5">
+      <p class="font-display text-sm font-medium text-mint">TypeScript</p>
+      <p class="mt-1.5 text-sm text-soft">Strict mode, typed end to end</p>
+    </div>
+    <div class="rounded-xl border border-line bg-panel p-5">
+      <p class="font-display text-sm font-medium text-mint">Express 5</p>
+      <p class="mt-1.5 text-sm text-soft">route &rarr; controller &rarr; service</p>
+    </div>
+    <div class="rounded-xl border border-line bg-panel p-5">
+      <p class="font-display text-sm font-medium text-mint">PostgreSQL</p>
+      <p class="mt-1.5 text-sm text-soft">Raw parameterized SQL, no ORM</p>
+    </div>
+    <div class="rounded-xl border border-line bg-panel p-5">
+      <p class="font-display text-sm font-medium text-mint">JWT &amp; Zod</p>
+      <p class="mt-1.5 text-sm text-soft">Auth and request validation</p>
+    </div>
+  </div>
+
+  <!-- what it does -->
+  <h2 class="mt-14 font-display text-2xl font-semibold text-bright">What it does</h2>
+  <div class="mt-5 space-y-4">
+    <div class="flex gap-4 rounded-xl border border-line bg-panel p-5">
+      <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-mint/15 font-display text-sm font-semibold text-mint">1</span>
+      <div>
+        <h3 class="font-display font-medium text-bright">Two kinds of account</h3>
+        <p class="mt-1.5 text-sm leading-relaxed text-soft">
+          Attendees browse events, book tickets and cancel them. Organizers can do all of that and also
+          create, update and delete their own events &mdash; only their own. Passwords are hashed with
+          bcrypt; the JWT carries the id and the role, and the middleware checks both.
+        </p>
+      </div>
+    </div>
+    <div class="flex gap-4 rounded-xl border border-line bg-panel p-5">
+      <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-mint/15 font-display text-sm font-semibold text-mint">2</span>
+      <div>
+        <h3 class="font-display font-medium text-bright">Booking that holds under pressure</h3>
+        <p class="mt-1.5 text-sm leading-relaxed text-soft">
+          Every booking runs inside one transaction that opens with
+          <code class="rounded bg-panel2 px-1 text-mint">SELECT &hellip; FOR UPDATE</code> on the event row.
+          Two people booking the last seat at the same moment are serialised by the database: one gets the
+          seat, the other is told the event is sold out. Nothing in between.
+        </p>
+      </div>
+    </div>
+    <div class="flex gap-4 rounded-xl border border-line bg-panel p-5">
+      <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-mint/15 font-display text-sm font-semibold text-mint">3</span>
+      <div>
+        <h3 class="font-display font-medium text-bright">Search and browse without an account</h3>
+        <p class="mt-1.5 text-sm leading-relaxed text-soft">
+          Events are public and searchable, case-insensitively, across title and description, with filters
+          by category. You do not need a token to look &mdash; only to book.
+        </p>
+      </div>
+    </div>
+    <div class="flex gap-4 rounded-xl border border-line bg-panel p-5">
+      <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-mint/15 font-display text-sm font-semibold text-mint">4</span>
+      <div>
+        <h3 class="font-display font-medium text-bright">One error shape, everywhere</h3>
+        <p class="mt-1.5 text-sm leading-relaxed text-soft">
+          Zod validates every body, query and path parameter. A bad request, a missing token, a sold-out
+          event and an unknown route all come back in the same JSON shape, so a client only has to learn
+          one format.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- challenges -->
+  <h2 class="mt-14 font-display text-2xl font-semibold text-bright">What was hard</h2>
+  <div class="mt-5 grid gap-4 md:grid-cols-2">
+
+    <article class="rounded-2xl border border-line bg-panel p-6">
+      <h3 class="font-display font-medium text-bright">Two people, one last seat</h3>
+      <p class="mt-2 text-sm leading-relaxed text-soft">
+        My first version read the seat count, checked it, then wrote the new one. It passed every test I
+        ran by hand &mdash; because by hand, requests arrive one at a time. Two at once can both read
+        <span class="text-mint">available_seats = 1</span> before either writes, and the event sells two.
+        The fix was to stop asking politely: lock the event row for the length of the transaction, so the
+        second request waits instead of reading stale data.
+      </p>
+    </article>
+
+    <article class="rounded-2xl border border-line bg-panel p-6">
+      <h3 class="font-display font-medium text-bright">Money is not a float</h3>
+      <p class="mt-2 text-sm leading-relaxed text-soft">
+        Multiplying a price by a ticket count in JavaScript gives you answers like 4499.999999999999.
+        Prices live in a <span class="text-mint">numeric</span> column, and the total is computed in SQL
+        &mdash; <span class="text-mint">$price::numeric * $tickets::int</span> &mdash; so the arithmetic
+        happens where exact decimals are the rule, not the exception.
+      </p>
+    </article>
+
+    <article class="rounded-2xl border border-line bg-panel p-6">
+      <h3 class="font-display font-medium text-bright">Rules that cannot be skipped</h3>
+      <p class="mt-2 text-sm leading-relaxed text-soft">
+        I checked seats and prices in the service layer first. Then I asked what happens if a second
+        service is added later, or if someone writes to the table directly. So the same rules went into
+        the schema as <span class="text-mint">CHECK</span>, <span class="text-mint">UNIQUE</span>,
+        <span class="text-mint">NOT NULL</span> and foreign keys. The application checks so it can give a
+        useful message; the database checks so the rule holds regardless.
+      </p>
+    </article>
+
+    <article class="rounded-2xl border border-line bg-panel p-6">
+      <h3 class="font-display font-medium text-bright">Keeping modules apart</h3>
+      <p class="mt-2 text-sm leading-relaxed text-soft">
+        Everything lived in one file at first, and finding anything meant scrolling. Now auth, event and
+        booking each own a route, controller, service, validation and interface file. The route knows the
+        URL, the controller knows HTTP, the service knows the rules. When a bug appears I know which of
+        the three to open.
+      </p>
+    </article>
+
+  </div>
+
+  <!-- next -->
+  <h2 class="mt-14 font-display text-2xl font-semibold text-bright">What I would add next</h2>
+  <ul class="mt-5 space-y-2.5">
+    <li class="flex gap-3 text-soft"><span class="text-mint">&rarr;</span>Automated tests for the booking race &mdash; fire many concurrent requests at one seat and assert that exactly one wins.</li>
+    <li class="flex gap-3 text-soft"><span class="text-mint">&rarr;</span>Pagination on the events list, before the list gets long enough to matter.</li>
+    <li class="flex gap-3 text-soft"><span class="text-mint">&rarr;</span>Refresh tokens, so a stolen access token stops being useful quickly.</li>
+    <li class="flex gap-3 text-soft"><span class="text-mint">&rarr;</span>A small React front end, so the API stops being something only Postman can see.</li>
+  </ul>
+
+  <div class="mt-14 flex flex-wrap gap-3 border-t border-line pt-8">
+    <a href="../index.html#projects" class="inline-flex items-center gap-2 rounded-lg border border-line bg-panel px-5 py-3 text-sm font-medium text-bright transition hover:border-mint/50">
+      <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m0 0 6 6m-6-6 6-6"/></svg>
+      All projects
+    </a>
+    <a href="../index.html#contact" class="inline-flex items-center gap-2 rounded-lg bg-mint px-5 py-3 text-sm font-medium text-ink transition hover:bg-mint2">
+      Say hello
+    </a>
+  </div>
+
+</main>
+
+<footer class="border-t border-line bg-panel/40">
+  <div class="mx-auto max-w-4xl px-5 py-8">
+    <p class="text-sm text-soft">&copy; 2026 Israt Jahan. Built by hand in Dhaka.</p>
+  </div>
+</footer>
+
+</body>
+</html>

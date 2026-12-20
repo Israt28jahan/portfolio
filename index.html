@@ -434,20 +434,26 @@ tailwind.config = {
 
       <article class="reveal group overflow-hidden rounded-2xl border border-line bg-panel transition hover:border-mint/40">
         <div class="aspect-[16/10] overflow-hidden border-b border-line bg-panel2">
-          <img src="assets/project-three.png" alt="«প্রজেক্ট ৩ এর ছবি»"
+          <img src="assets/project-ticket-api.png" alt="A request to the events endpoint and the JSON it returns"
                class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-               onerror="this.src='https://placehold.co/640x400/141C26/2DD4BF?text=Project+3'" />
+               onerror="this.src='https://placehold.co/640x400/141C26/2DD4BF?text=Ticket+API'" />
         </div>
         <div class="p-6">
-          <h3 class="font-display text-lg font-medium text-bright">«প্রজেক্ট ৩ এর নাম»</h3>
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="font-display text-lg font-medium text-bright">Event &amp; Ticket Booking API</h3>
+            <span class="mt-1 shrink-0 rounded-full border border-mint/30 bg-mint/10 px-2.5 py-0.5 text-[11px] text-mint">Live</span>
+          </div>
           <p class="mt-2 text-sm leading-relaxed text-soft">
-            «দুই লাইনে বলো এটা কী করে এবং কার জন্য»
+            A REST API for events and ticket booking, with two roles and a booking path that cannot
+            oversell an event even when requests arrive at the same instant.
           </p>
           <div class="mt-4 flex flex-wrap gap-1.5">
-            <span class="rounded border border-line bg-panel2 px-2 py-1 text-xs text-soft">JavaScript</span>
-            <span class="rounded border border-line bg-panel2 px-2 py-1 text-xs text-soft">API</span>
+            <span class="rounded border border-line bg-panel2 px-2 py-1 text-xs text-soft">TypeScript</span>
+            <span class="rounded border border-line bg-panel2 px-2 py-1 text-xs text-soft">Express</span>
+            <span class="rounded border border-line bg-panel2 px-2 py-1 text-xs text-soft">PostgreSQL</span>
+            <span class="rounded border border-line bg-panel2 px-2 py-1 text-xs text-soft">JWT</span>
           </div>
-          <a href="projects/project-three.html"
+          <a href="projects/ticket-booking-api.html"
              class="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-mint hover:gap-2.5 transition-all">
             View details
             <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0-6-6m6 6-6 6"/></svg>
@@ -483,18 +489,24 @@ tailwind.config = {
       </article>
 
       <article class="reveal rounded-2xl border border-line bg-panel p-6">
-        <p class="text-xs uppercase tracking-wider text-soft">«তারিখ»</p>
-        <h3 class="mt-2 font-display text-base font-medium text-bright">«যে জিনিসটা শিখেছো, শিরোনাম আকারে»</h3>
+        <p class="text-xs uppercase tracking-wider text-soft">10 December 2026</p>
+        <h3 class="mt-2 font-display text-base font-medium text-bright">Checking is not the same as locking</h3>
         <p class="mt-3 text-sm leading-relaxed text-soft">
-          «তিন-চার লাইনে লেখো — কোথায় আটকেছিলে, কীভাবে বুঝলে। সৎভাবে লেখো, এটাই এই সেকশনের শক্তি»
+          My booking endpoint read the seat count, checked it, then wrote the new one. It passed every
+          test I ran &mdash; because by hand, requests arrive one at a time. Two at once can both read
+          the last seat before either writes. <code class="rounded bg-panel2 px-1 text-mint">FOR UPDATE</code>
+          was the answer, but noticing the gap was the lesson.
         </p>
       </article>
 
       <article class="reveal rounded-2xl border border-line bg-panel p-6">
-        <p class="text-xs uppercase tracking-wider text-soft">«তারিখ»</p>
-        <h3 class="mt-2 font-display text-base font-medium text-bright">«আরেকটা শেখা»</h3>
+        <p class="text-xs uppercase tracking-wider text-soft">20 December 2026</p>
+        <h3 class="mt-2 font-display text-base font-medium text-bright">The system had a rule I did not know</h3>
         <p class="mt-3 text-sm leading-relaxed text-soft">
-          «তিন-চার লাইনে লেখো»
+          Three of my four uploads appeared; the fourth vanished every time. I re-uploaded it twice
+          before looking properly: it was the only one under three minutes, so the platform had filed it
+          as a Short, in a tab I was not checking. The upload never failed. My idea of where it should
+          be did.
         </p>
       </article>
 
@@ -513,12 +525,17 @@ tailwind.config = {
 
     <div class="reveal mt-10 overflow-hidden rounded-2xl border border-line bg-panel">
       <div class="aspect-video">
-        <iframe class="h-full w-full"
-                src="https://www.youtube.com/embed/«তোমার ভিডিও আইডি»"
+        <iframe id="videoResume" class="h-full w-full"
+                data-video-id="VIDEO_ID_HERE"
                 title="Video resume — Israt Jahan"
                 frameborder="0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowfullscreen></iframe>
+        <div id="videoPending" class="flex h-full w-full flex-col items-center justify-center gap-3 px-6 text-center">
+          <svg class="h-10 w-10 text-mint/60" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m15.75 10.5 4.72-4.72a.75.75 0 0 1 1.28.53v11.38a.75.75 0 0 1-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 0 0 2.25-2.25v-9a2.25 2.25 0 0 0-2.25-2.25h-9A2.25 2.25 0 0 0 2.25 7.5v9a2.25 2.25 0 0 0 2.25 2.25Z"/></svg>
+          <p class="font-display text-sm font-medium text-bright">Recording in progress</p>
+          <p class="max-w-sm text-sm text-soft">Two minutes on who I am, how I got here, and what I am learning next. Going up shortly.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -706,6 +723,22 @@ tailwind.config = {
     note.textContent = 'Opening your email app…';
     note.classList.remove('hidden');
   });
+</script>
+
+<script>
+  // The video resume: shows the player once a real YouTube id is in data-video-id.
+  (function () {
+    var f = document.getElementById('videoResume');
+    var p = document.getElementById('videoPending');
+    if (!f || !p) return;
+    var id = (f.getAttribute('data-video-id') || '').trim();
+    if (id && id !== 'VIDEO_ID_HERE') {
+      f.src = 'https://www.youtube.com/embed/' + id;
+      p.style.display = 'none';
+    } else {
+      f.style.display = 'none';
+    }
+  })();
 </script>
 
 </body>
